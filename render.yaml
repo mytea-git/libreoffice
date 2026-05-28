@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: collabora-code
+    env: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: server_name
+        value: your-collabora.onrender.com
+      - key: aliasgroup1
+        value: https://your-nextcloud-domain\\.com:443
+      - key: username
+        sync: false
+      - key: password
+        sync: false
+      - key: extra_params
+        value: --o:ssl.enable=false --o:ssl.termination=true
